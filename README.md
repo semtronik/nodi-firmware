@@ -76,3 +76,5 @@ Third-party parts:
   into the same font files for LVGL's symbols.
 - **Material Icons** — Apache License 2.0, in
   `components/link-core-ui/src/fonts/link_icons_20.c`.
+- **ST7789 panel driver** — Espressif, Apache License 2.0, adapted from
+  ESP-IDF in `components/link-core-ui/src/st7789t/`.
