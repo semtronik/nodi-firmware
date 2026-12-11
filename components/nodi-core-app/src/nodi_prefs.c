@@ -7,7 +7,7 @@ static const char *TAG = "nodi_prefs";
 
 /* Shared by every app on the platform, so a unit keeps its look across a
  * reflash. */
-#define NVS_NAMESPACE     "link"
+#define NVS_NAMESPACE     "nodi"
 #define NVS_KEY_THEME     "theme"
 #define NVS_KEY_BACKLIGHT "backlight"
 #define NVS_KEY_LANG      "lang"

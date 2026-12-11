@@ -13,7 +13,7 @@
 
 static const char *TAG = "nodi_profile";
 
-#define NVS_NAMESPACE     "link-lr"
+#define NVS_NAMESPACE     "nodi-lr"
 #define NVS_KEY_BASE      "prof-man"
 #define NVS_KEY_IMPORTED  "prof-imp"
 #define NVS_KEY_IMP_COUNT "prof-impn"

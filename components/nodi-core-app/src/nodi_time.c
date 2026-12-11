@@ -21,7 +21,7 @@ static const char *TAG = "nodi_time";
 
 /* Shared with nodi_prefs: the offset belongs to the board, not to
  * whichever app is flashed on it. */
-#define NVS_NAMESPACE  "link"
+#define NVS_NAMESPACE  "nodi"
 #define NVS_KEY_OFFSET "tz_offset"
 
 /*
