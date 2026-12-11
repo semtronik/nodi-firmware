@@ -1,4 +1,4 @@
-"""Send one JSON command to a Link device and print its replies.
+"""Send one JSON command to a Nodi device and print its replies.
 
 Usage:
     python tools/send_cmd.py COM3 '{"cmd":"get_version"}'
@@ -54,7 +54,7 @@ def open_port(name):
     except serial.SerialException as e:
         print(
             f"cannot open {name}: {e}\n"
-            "Is it held by the IDF monitor, a serial terminal or Link Studio?",
+            "Is it held by the IDF monitor, a serial terminal or Nodi Studio?",
             file=sys.stderr,
         )
         sys.exit(2)
@@ -64,7 +64,7 @@ def open_port(name):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Send one JSON command to a Link device."
+        description="Send one JSON command to a Nodi device."
     )
     parser.add_argument("port", help="serial port, e.g. COM3")
     parser.add_argument("command", help='JSON command, e.g. {"cmd":"get_version"}')

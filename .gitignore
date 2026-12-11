@@ -1,4 +1,4 @@
-# .gitignore — link-firmware (ESP-IDF monorepo)
+# .gitignore — nodi-firmware (ESP-IDF monorepo)
 #
 # Rule of thumb:
 # - Sources are committed: components/, apps/<name>/main/, CMakeLists,
@@ -38,7 +38,7 @@ __pycache__/
 *.pyc
 
 # ── Recordings ──────────────────────────────────────────────────────────────
-# Pulled off devices by tools/link_rec.py, with the analyses made from them.
+# Pulled off devices by tools/nodi_rec.py, with the analyses made from them.
 # They hold received payloads and device MACs: never committed, wherever
 # they land.
 recordings/

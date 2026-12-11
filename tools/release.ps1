@@ -3,7 +3,7 @@
     Build a versioned release of one app.
 
 .DESCRIPTION
-    Sets LINK_VERSION - which the app's CMakeLists reads, and which also
+    Sets NODI_VERSION - which the app's CMakeLists reads, and which also
     marks the build as a release so the splash drops the build stamp -
     then does a full clean build, packages the app binary and tags the
     commit <App>/v<Version>. The tag is local: push it yourself.
@@ -17,7 +17,7 @@
     replace the app alone.
 
 .PARAMETER App
-    Directory name under apps/, e.g. link-lr. The project
+    Directory name under apps/, e.g. nodi-lr. The project
     name, and so the binary name, is the same string.
 
 .PARAMETER Version
@@ -25,10 +25,10 @@
     1.0.0, 1.0.0-rc1.
 
 .EXAMPLE
-    .\tools\release.ps1 link-lr 1.0.0
+    .\tools\release.ps1 nodi-lr 1.0.0
 
 .EXAMPLE
-    .\tools\release.ps1 link-lr 1.0.0-rc1
+    .\tools\release.ps1 nodi-lr 1.0.0-rc1
 #>
 
 [CmdletBinding()]
@@ -202,9 +202,9 @@ Write-Host " $App release build : v$Version"
 Write-Host '============================================================'
 Write-Host ''
 
-# Read by the app's CMakeLists. Also what sets LINK_IS_RELEASE, which
+# Read by the app's CMakeLists. Also what sets NODI_IS_RELEASE, which
 # takes the build stamp off the splash.
-$env:LINK_VERSION = $Version
+$env:NODI_VERSION = $Version
 
 Push-Location $projectRoot
 try {
@@ -234,7 +234,7 @@ try {
     }
 
     Write-Host ''
-    Write-Host "[2/3] Build (LINK_VERSION=$Version)..."
+    Write-Host "[2/3] Build (NODI_VERSION=$Version)..."
     & $python $idf build
     if ($LASTEXITCODE -ne 0) { throw 'build failed' }
 
@@ -291,7 +291,7 @@ try {
 }
 finally {
     Pop-Location
-    Remove-Item Env:\LINK_VERSION -ErrorAction SilentlyContinue
+    Remove-Item Env:\NODI_VERSION -ErrorAction SilentlyContinue
     if (-not $espIdfVersionWasSet) {
         Remove-Item Env:\ESP_IDF_VERSION -ErrorAction SilentlyContinue
     }
