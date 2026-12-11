@@ -46,6 +46,9 @@ static bool s_manual_flow;
  */
 static bool s_auto;
 
+/* s_auto as it was on opening: "via the app" sets it, going back restores it. */
+static bool s_auto_on_open;
+
 /* Deferred: the step is left from inside one of its own events. The next
  * step opens from here, so no frame shows what lies underneath. */
 static void leave_cb(void *arg)
@@ -165,12 +168,14 @@ static void on_app_tapped(void *user_data)
     /* Deliberate switch away from the manual flow, so the guard comes
      * down: if the clock is already valid the watcher moves on at once. */
     s_manual_flow = false;
+    s_auto = true;      /* the app sets the clock: move on once it is valid */
     show(STATE_WAITING);
 }
 
 static void on_back_to_choice(void *user_data)
 {
     (void)user_data;
+    s_auto = s_auto_on_open;
     show(STATE_CHOICE);
 }
 
@@ -287,6 +292,7 @@ void ui_screen_time_onboarding_open(ui_step_cb_t on_done, ui_step_cb_t on_back)
 
     const bool valid = nodi_time_is_valid();
     s_auto = !valid;
+    s_auto_on_open = s_auto;
 
     s_overlay = lv_obj_create(lv_screen_active());
     lv_obj_remove_style_all(s_overlay);
